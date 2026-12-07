@@ -470,11 +470,7 @@ footer {
   LABYRINTHE RP · MINECRAFT ROLEPLAY
 </footer>
 
-<script>
-async function updateAuthStatus() {
-  const indicator = document.getElementById("auth-status");
 
-  try {
 async function updateAuthStatus() {
   const avatar = document.getElementById("profile-avatar");
   const login = document.getElementById("profile-login");
@@ -489,15 +485,15 @@ async function updateAuthStatus() {
 
     if (data.connected) {
       login.style.display = "none";
-
       name.textContent = data.username;
+
       if (data.avatarUrl) {
-      avatar.src = data.avatarUrl;
-      avatar.style.display = "block";
-    } else {
-      avatar.style.display = "none";
-    }
+        avatar.src = data.avatarUrl;
+        avatar.style.display = "block";
       } else {
+        avatar.style.display = "none";
+      }
+    } else {
       avatar.style.display = "none";
       name.textContent = "";
       login.style.display = "inline";
@@ -508,7 +504,7 @@ async function updateAuthStatus() {
 }
 
 updateAuthStatus();
-</script>
+
 
 </body>
 </html>
