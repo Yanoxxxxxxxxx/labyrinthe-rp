@@ -74,9 +74,39 @@ nav a:hover {
   color: #b6d59e;
 }
 
-#auth-status {
-  color: #a8bd91;
-  font-size: 10px;
+.profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: rgba(145, 173, 125, 0.12);
+  border: 1px solid rgba(145, 173, 125, 0.25);
+  box-shadow: 0 5px 20px #0003;
+}
+
+#profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: none;
+  border: 1px solid rgba(145, 173, 125, 0.5);
+}
+
+#profile-login {
+  color: #dce8d4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+#profile-name {
+  color: #dce8d4;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
   white-space: nowrap;
 }
 
