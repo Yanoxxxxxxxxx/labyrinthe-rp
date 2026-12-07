@@ -315,7 +315,7 @@ footer {
     <a href="#informations">INFORMATIONS</a>
     <a href="#discord">DISCORD</a>
     <div id="profile-pill" class="profile-pill">
-    <img id="profile-avatar" src="" alt="Photo Discord">
+    <img id="profile-avatar" alt="Photo Discord" style="display:none;">
     <a id="profile-login" href="/auth/login">
       SE CONNECTER
     </a>
@@ -459,9 +459,13 @@ async function updateAuthStatus() {
       login.style.display = "none";
 
       name.textContent = data.username;
-      avatar.src = data.avatarUrl || "";
-      avatar.style.display = data.avatarUrl ? "block" : "none";
+      if (data.avatarUrl) {
+      avatar.src = data.avatarUrl;
+      avatar.style.display = "block";
     } else {
+      avatar.style.display = "none";
+    }
+      } else {
       avatar.style.display = "none";
       name.textContent = "";
       login.style.display = "inline";
