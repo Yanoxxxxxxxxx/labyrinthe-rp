@@ -1,4 +1,4 @@
-const COOKIE_NAME = "__Host-labyrinthe_session";
+const COOKIE_NAME = "labyrinthe_session";
 const SESSION_DURATION = 60 * 60 * 24 * 7;
 
 const PLAYER_ROLES = [
