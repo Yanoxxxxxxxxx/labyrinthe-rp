@@ -277,5 +277,28 @@ footer {
   LABYRINTHE RP · MINECRAFT ROLEPLAY
 </footer>
 
+<script>
+async function updateAuthStatus() {
+  const indicator = document.getElementById("auth-status");
+
+  try {
+    const response = await fetch("/auth/status");
+    const data = await response.json();
+
+    if (data.connected) {
+      indicator.textContent = "CONNECTÉ : " + data.username;
+      indicator.style.color = "#a9c58f";
+    } else {
+      indicator.textContent = "NON CONNECTÉ";
+      indicator.style.color = "#c98b78";
+    }
+  } catch {
+    indicator.textContent = "STATUT INDISPONIBLE";
+  }
+}
+
+updateAuthStatus();
+</script>
+  
 </body>
 </html>
