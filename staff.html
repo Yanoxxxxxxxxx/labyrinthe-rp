@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a12">
+<title>Staff Only | Labyrinthe RP</title>
+
+<style>
+:root {
+  --bg: #101a12;
+  --panel: #19271b;
+  --green: #789568;
+  --light: #c2d0b4;
+  --text: #e5e9df;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
+}
+
+nav {
+  padding: 24px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #19271b;
+  border-bottom: 1px solid #40563e;
+}
+
+.logo {
+  color: var(--light);
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+nav a {
+  color: #e0e8da;
+  text-decoration: none;
+  font: 12px Arial, sans-serif;
+}
+
+header {
+  padding: 65px 20px 35px;
+  text-align: center;
+}
+
+.label {
+  color: #a8bd91;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 5px;
+}
+
+h1 {
+  color: var(--light);
+  font-size: 42px;
+  letter-spacing: 4px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #40563e;
+  padding: 28px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: var(--light);
+  letter-spacing: 2px;
+  font-size: 21px;
+}
+
+.description {
+  color: #aeb9a8;
+  font: 13px/1.8 Arial, sans-serif;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font: 13px Arial, sans-serif;
+  min-width: 450px;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #354636;
+}
+
+th {
+  color: #a8bd91;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+td { color: #d3ddcd; }
+
+.status {
+  color: #b7d59e;
+}
+
+.note {
+  margin-top: 20px;
+  color: #899687;
+  font: 12px/1.8 Arial, sans-serif;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #899687;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  nav { flex-direction: column; gap: 15px; }
+  h1 { font-size: 32px; }
+  .panel { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">LABYRINTHE RP</div>
+  <a href="index.html">← RETOUR À L'ACCUEIL</a>
+</nav>
+
+<header>
+  <div class="label">ESPACE CONFIDENTIEL</div>
+  <h1>STAFF ONLY</h1>
+  <p class="description">
+    Espace réservé aux membres de l'équipe de modération.
+  </p>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h2>JOUEURS WHITELISTÉS</h2>
+    <p class="description">
+      Suivi des joueurs autorisés à rejoindre le serveur.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>JOUEUR</th>
+            <th>STATUT WL</th>
+            <th>DATE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>En attente de connexion</td>
+            <td class="status">—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Les données seront reliées à Discord et au système de whitelist.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>TÉLÉCHARGEMENTS DU LAUNCHER</h2>
+    <p class="description">
+      Suivi des joueurs ayant téléchargé le launcher.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>JOUEUR</th>
+            <th>TÉLÉCHARGEMENT</th>
+            <th>DATE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aucune donnée</td>
+            <td class="status">—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Le suivi automatique sera ajouté lors de la mise en place du serveur.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  LABYRINTHE RP · ESPACE STAFF
+</footer>
+
+</body>
+</html>
