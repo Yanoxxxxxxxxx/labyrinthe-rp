@@ -26,6 +26,10 @@ export default {
       return logout();
     }
 
+    if (url.pathname === "/auth/status") {
+      return authStatus(request, env);
+    }
+
     if (url.pathname === "/") {
       return env.ASSETS.fetch(request);
     }
@@ -45,6 +49,26 @@ export default {
     return new Response("Page introuvable", { status: 404 });
   }
 };
+
+async function authStatus(request, env) {
+  const cookies = parseCookies(request.headers.get("Cookie") || "");
+  const signed = cookies[COOKIE_NAME];
+
+  if (!signed) {
+    return Response.json({ connected: false });
+  }
+
+  const session = await verifySession(signed, env.SESSION_SECRET);
+
+  if (!session || session.expiresAt < Date.now()) {
+    return Response.json({ connected: false });
+  }
+
+  return Response.json({
+    connected: true,
+    username: session.username
+  });
+}
 
 async function login(url, env) {
   const state = randomToken();
