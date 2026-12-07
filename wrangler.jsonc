@@ -5,5 +5,9 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS"
+  },
+  "vars": {
+    "DISCORD_CLIENT_ID": "1561872908995792936",
+    "DISCORD_GUILD_ID": "1557124863016308736"
   }
 }
