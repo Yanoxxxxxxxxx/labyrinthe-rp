@@ -150,16 +150,23 @@ async function callback(request, env) {
 
   const signedSession = await signSession(session, env.SESSION_SECRET);
 
-  return new Response(null, {
-    status: 302,
-    headers: {
-      "Location": "/",
-      "Set-Cookie": [
-        `${COOKIE_NAME}=${signedSession}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_DURATION}`,
-        "oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
-      ].join(", ")
-    }
-  });
+const headers = new Headers();
+headers.set("Location", "/");
+
+headers.append(
+  "Set-Cookie",
+  `${COOKIE_NAME}=${signedSession}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_DURATION}`
+);
+
+headers.append(
+  "Set-Cookie",
+  "oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+);
+
+return new Response(null, {
+  status: 302,
+  headers
+});
 }
 
 async function protectedPage(request, env, required) {
