@@ -443,6 +443,12 @@ async function updateAuthStatus() {
   const indicator = document.getElementById("auth-status");
 
   try {
+async function updateAuthStatus() {
+  const avatar = document.getElementById("profile-avatar");
+  const login = document.getElementById("profile-login");
+  const name = document.getElementById("profile-name");
+
+  try {
     const response = await fetch("/auth/status", {
       cache: "no-store"
     });
@@ -450,14 +456,18 @@ async function updateAuthStatus() {
     const data = await response.json();
 
     if (data.connected) {
-      indicator.textContent = "CONNECTÉ : " + data.username;
-      indicator.style.color = "#a9c58f";
+      login.style.display = "none";
+
+      name.textContent = data.username;
+      avatar.src = data.avatarUrl || "";
+      avatar.style.display = data.avatarUrl ? "block" : "none";
     } else {
-      indicator.textContent = "NON CONNECTÉ";
-      indicator.style.color = "#c98b78";
+      avatar.style.display = "none";
+      name.textContent = "";
+      login.style.display = "inline";
     }
   } catch {
-    indicator.textContent = "STATUT INDISPONIBLE";
+    login.textContent = "CONNEXION INDISPONIBLE";
   }
 }
 
