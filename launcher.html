@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a12">
+<title>Launcher | Labyrinthe RP</title>
+
+<style>
+:root {
+  --bg: #101a12;
+  --panel: #19271b;
+  --green: #789568;
+  --light: #c2d0b4;
+  --text: #e5e9df;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
+}
+
+nav {
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #19271b;
+  border-bottom: 1px solid #40563e;
+}
+
+.logo {
+  color: var(--light);
+  font-size: 20px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+nav a {
+  color: #e0e8da;
+  text-decoration: none;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+main {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  text-align: center;
+  background:
+    linear-gradient(#08110bd9, #101a12f2),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.panel {
+  max-width: 700px;
+  padding: 55px 35px;
+  background: #142018ed;
+  border: 1px solid #526b48;
+}
+
+.label {
+  color: #a8bd91;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 5px;
+}
+
+h1 {
+  color: var(--light);
+  font-size: clamp(32px, 6vw, 55px);
+  letter-spacing: 4px;
+}
+
+p {
+  color: #bdc9b8;
+  font: 14px/2 Arial, sans-serif;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 16px 27px;
+  background: #344b32;
+  border: 1px solid #80966c;
+  color: white;
+  text-decoration: none;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #899687;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  nav { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">LABYRINTHE RP</div>
+  <a href="index.html">← RETOUR À L'ACCUEIL</a>
+</nav>
+
+<main>
+  <div class="panel">
+    <div class="label">ACCÈS JOUEURS WHITELISTÉS</div>
+
+    <h1>LE LAUNCHER</h1>
+
+    <p>
+      Bienvenue dans l'espace de téléchargement de Labyrinthe RP.
+      Tu trouveras ici le launcher officiel nécessaire pour rejoindre
+      notre aventure.
+    </p>
+
+    <p>
+      Le téléchargement sera disponible prochainement.
+    </p>
+
+    <!-- Le lien officiel sera ajouté ici -->
+
+  </div>
+</main>
+
+<footer>
+  LABYRINTHE RP · ESPACE JOUEURS
+</footer>
+
+</body>
+</html>
