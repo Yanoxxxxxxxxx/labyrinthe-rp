@@ -66,7 +66,10 @@ async function authStatus(request, env) {
 
   return Response.json({
     connected: true,
-    username: session.username
+    username: session.username,
+    avatarUrl: session.avatar
+      ? `https://cdn.discordapp.com/avatars/${session.userId}/${session.avatar}.png?size=128`
+      : null
   });
 }
 
@@ -144,6 +147,7 @@ async function callback(request, env) {
   const session = {
     userId: user.id,
     username: user.username,
+    avatar: user.avatar,
     roles,
     expiresAt: Date.now() + SESSION_DURATION * 1000
   };
