@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b110d">
-<title>Règlement RP | Labyrinthe RP</title>
+<title>Règlement | Labyrinthe RP</title>
 
 <style>
 :root {
@@ -14,10 +14,12 @@
   --green: #91ad7d;
   --light: #e4ecdf;
   --text: #b7c2b3;
+  --border: rgba(190,220,180,.12);
 }
 
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -25,95 +27,196 @@ body {
   background: var(--bg);
   color: var(--light);
   font-family: Arial, sans-serif;
+  line-height: 1.7;
 }
 
 nav {
   position: sticky;
-  top: 15px;
+  top: 14px;
   z-index: 10;
   width: min(1100px, 92%);
-  margin: 15px auto 0;
-  padding: 17px 24px;
+  margin: 14px auto 0;
+  padding: 15px 23px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(20,30,22,.85);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(190,220,180,.12);
+  background: rgba(20,30,22,.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border);
   border-radius: 20px;
+  box-shadow: 0 12px 40px #0005;
 }
 
 .logo {
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-nav a {
   color: var(--light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-decoration: none;
+}
+
+nav a.back {
+  color: var(--text);
   font-size: 11px;
+  text-decoration: none;
   letter-spacing: 1px;
+  transition: .2s;
 }
 
-main {
-  width: min(850px, 90%);
-  margin: 100px auto;
-}
-
-.label {
+nav a.back:hover {
   color: var(--green);
-  font-size: 11px;
+}
+
+header {
+  text-align: center;
+  padding: 100px 20px 65px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 10px;
   letter-spacing: 5px;
   text-transform: uppercase;
 }
 
 h1 {
-  font-size: clamp(35px, 7vw, 65px);
-  margin: 20px 0;
+  margin: 20px 0 15px;
+  color: var(--light);
+  font-size: clamp(38px, 7vw, 68px);
+  letter-spacing: 2px;
+  line-height: 1.15;
+}
+
+.subtitle {
+  max-width: 650px;
+  margin: auto;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.container {
+  width: min(850px, 90%);
+  margin: 0 auto 100px;
+}
+
+.contents {
+  padding: 25px 28px;
+  margin-bottom: 30px;
+  background: rgba(145,173,125,.06);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.contents h2 {
+  margin: 0 0 15px;
+  color: var(--green);
+  font-size: 13px;
   letter-spacing: 2px;
 }
 
-.intro {
+.contents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+}
+
+.contents a {
   color: var(--text);
-  line-height: 1.9;
-  margin-bottom: 50px;
+  font-size: 13px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.contents a:hover {
+  color: var(--green);
+}
+
+.rule-section {
+  margin: 22px 0;
+  padding: 30px;
+  background: linear-gradient(145deg,#1c2a20,#121b15);
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+  scroll-margin-top: 100px;
+}
+
+.section-number {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.rule-section h2 {
+  margin: 5px 0 25px;
+  color: var(--light);
+  font-size: 23px;
 }
 
 .rule {
-  background: linear-gradient(145deg,#1c2a20,#121b15);
-  border: 1px solid rgba(180,210,170,.12);
-  border-radius: 22px;
-  padding: 28px;
-  margin: 18px 0;
-  box-shadow: 0 15px 40px #0003;
+  padding: 19px 0;
+  border-top: 1px solid rgba(190,220,180,.10);
+  scroll-margin-top: 100px;
 }
 
-.rule h2 {
-  font-size: 17px;
+.rule h3 {
+  margin: 0 0 9px;
   color: #d5e4ce;
-  margin-top: 0;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .rule p {
+  margin: 0;
   color: var(--text);
   font-size: 14px;
   line-height: 1.9;
 }
 
-.notice {
-  border-left: 3px solid var(--green);
-  padding: 15px 20px;
+.discord-terms {
+  margin: 22px 0;
+  padding: 30px;
   background: rgba(145,173,125,.08);
-  border-radius: 0 12px 12px 0;
+  border: 1px solid rgba(145,173,125,.22);
+  border-radius: 23px;
+  scroll-margin-top: 100px;
+}
+
+.discord-terms h2 {
+  margin-top: 0;
+  font-size: 19px;
+}
+
+.discord-terms p {
   color: var(--text);
-  line-height: 1.8;
-  margin-top: 35px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.discord-link {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 11px 17px;
+  color: #10180f;
+  background: var(--green);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.discord-link:hover {
+  background: #b0c99d;
+  transform: translateY(-2px);
 }
 
 footer {
+  padding: 35px 20px;
   text-align: center;
-  padding: 35px;
   color: #829083;
   font-size: 10px;
   letter-spacing: 2px;
@@ -121,16 +224,38 @@ footer {
 }
 
 @media(max-width:600px) {
-  main {
-    margin: 65px auto;
-  }
-
   nav {
-    padding: 15px;
+    padding: 14px;
   }
 
-  .rule {
-    padding: 23px;
+  .logo {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  nav a.back {
+    font-size: 9px;
+  }
+
+  header {
+    padding: 75px 20px 45px;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .rule-section,
+  .discord-terms {
+    padding: 22px;
+  }
+
+  .contents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-section h2 {
+    font-size: 20px;
   }
 }
 </style>
@@ -139,57 +264,250 @@ footer {
 <body>
 
 <nav>
-  <div class="logo">LABYRINTHE RP</div>
-  <a href="/">← RETOUR À L'ACCUEIL</a>
+  <a class="logo" href="/">LABYRINTHE RP</a>
+  <a class="back" href="/">← ACCUEIL</a>
 </nav>
 
-<main>
-  <div class="label">LABYRINTHE RP · ROLEPLAY</div>
-
-  <h1>Règlement RP</h1>
-
-  <p class="intro">
-    Bienvenue dans le règlement roleplay de Labyrinthe RP.
-    Ces règles permettent de garantir une expérience agréable,
-    cohérente et immersive pour tous les joueurs.
+<header>
+  <div class="eyebrow">LABYRINTHE RP · RÈGLEMENT OFFICIEL</div>
+  <h1>Règlement</h1>
+  <p class="subtitle">
+    Prends connaissance des règles de la communauté avant de rejoindre
+    l'aventure. Elles s'appliquent à tous les membres de Labyrinthe RP.
   </p>
+</header>
 
-  <article class="rule">
-    <h2>01 — Généralités</h2>
-    <p>
-      Les règles générales du roleplay seront ajoutées ici.
-      Chaque joueur doit les respecter pendant ses interactions.
-    </p>
-  </article>
+<main class="container">
 
-  <article class="rule">
-    <h2>02 — Respect du roleplay</h2>
-    <p>
-      Les règles concernant l'immersion, la cohérence des personnages
-      et les interactions seront ajoutées ici.
-    </p>
-  </article>
-
-  <article class="rule">
-    <h2>03 — Comportement</h2>
-    <p>
-      Les règles de comportement entre joueurs et les limites à
-      respecter seront précisées ici.
-    </p>
-  </article>
-
-  <article class="rule">
-    <h2>04 — Sanctions</h2>
-    <p>
-      Les sanctions applicables en cas de non-respect du règlement
-      seront détaillées ici.
-    </p>
-  </article>
-
-  <div class="notice">
-    Ce règlement est susceptible d'évoluer. Pense à consulter
-    régulièrement cette page.
+  <div class="contents">
+    <h2>SOMMAIRE</h2>
+    <div class="contents-grid">
+      <a href="#bases">01 — Règles de bases</a>
+      <a href="#savoir-vivre">02 — Savoir-vivre</a>
+      <a href="#labyrinthe">03 — Le Labyrinthe</a>
+      <a href="#stream">04 — Streameurs & non-streameurs</a>
+      <a href="#moderation">05 — Équipe de modération</a>
+      <a href="#discord-terms">Conditions de Discord</a>
+    </div>
   </div>
+
+  <section class="rule-section" id="bases">
+    <div class="section-number">01 · RÈGLES GÉNÉRALES</div>
+    <h2>Règles de bases</h2>
+
+    <article class="rule">
+      <h3>1.1 — Restrictions d'utilisation de plusieurs comptes (MC & Discord)</h3>
+      <p>
+        L'utilisation de comptes multiples est passible d'un bannissement
+        définitif dans le cadre d'un contournement de sanctions et de
+        tricheries. Un membre de l'équipe de la modération peut vous
+        accorder ce droit à condition de l'avoir demandé et d'avoir
+        rempli les conditions établies par celui-ci.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>1.2 — Publicité</h3>
+      <p>
+        La promotion de serveurs Discord, de launchers, de sites douteux
+        (arnaques, sites à caractère sexuel ou autres) est strictement
+        interdite. Que ce soit dans un salon, dans un chat en jeu ou en MP.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>1.3 — Skin & pseudo</h3>
+      <p>
+        L'utilisation de pseudos ou de skins à caractère sexuel,
+        provocateur, politique ou tout simplement moqueur est interdite.
+        Des avertissements seront donnés. S'il n'y a aucun changement,
+        une sanction sera appliquée.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>1.4 — Streamhack</h3>
+      <p>
+        Il est strictement interdit d'utiliser des informations obtenues
+        en visionnant le stream d'un joueur (en direct ou via des
+        rediffusions) pour en tirer un avantage injuste en jeu ou nuire
+        à son expérience. En cas de première infraction, un avertissement.
+        En cas d'une deuxième infraction, bannissement définitif.
+      </p>
+    </article>
+  </section>
+
+  <section class="rule-section" id="savoir-vivre">
+    <div class="section-number">02 · COMMUNAUTÉ</div>
+    <h2>Savoir-vivre</h2>
+
+    <article class="rule">
+      <h3>2.1 — Respect</h3>
+      <p>
+        La courtoisie et la bienveillance sont obligatoires envers tous
+        les membres, sans distinction d'origine, de genre, d'orientation
+        sexuelle, de religion ou de convictions. Aucun discours haineux,
+        raciste, sexiste, homophobe, xénophobe ou incitant à la
+        violence/haine n'est toléré.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>2.2 — Harcèlement</h3>
+      <p>
+        Le harcèlement sous toutes ses formes est fermement interdit,
+        qu'il s'agisse d'insultes répétées, de traque, d'intimidation
+        ou de moqueries insistantes envers un membre. Cette règle inclut
+        également le stream hack ou stream snipe, qui consiste à utiliser
+        la diffusion d'un joueur pour nuire à son expérience de jeu ou
+        obtenir un avantage injuste. Tout comportement visant à nuire
+        délibérément et de manière répétée à un autre utilisateur
+        entraînera des sanctions immédiates.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>2.3 — Vie privée</h3>
+      <p>
+        La protection des données personnelles et de la vie privée est
+        essentielle. Il est strictement interdit de diffuser des
+        informations privées concernant un membre sans son accord
+        explicite, comme son nom, sa localisation, ses réseaux sociaux
+        personnels, ses photos ou des captures d'écran de conversations
+        confidentielles. De même, enregistrer des échanges vocaux ou
+        démarcher des membres en message privé est interdit.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>2.4 — Chat & vocal</h3>
+      <p>
+        L'utilisation des salons textuels et vocaux doit rester agréable
+        pour l'ensemble de la communauté. Il est demandé de respecter
+        la thématique de chaque salon et d'éviter le spam, l'abus de
+        majuscules, de mentions inutiles ou d'émojis dans les
+        conversations écrites. Dans les salons vocaux, veille à
+        conserver une attitude correcte sans utiliser de modificateurs
+        de voix gênants, d'émissions de bruits stridents ou de diffusions
+        sonores abusives sans l'accord des personnes présentes.
+      </p>
+    </article>
+  </section>
+
+  <section class="rule-section" id="labyrinthe">
+    <div class="section-number">03 · THE MAZE RUNNER</div>
+    <h2>Le Labyrinthe</h2>
+
+    <article class="rule">
+      <p>
+        Le règlement RP & HRP se trouve dans le salon
+        <strong>Texte ✈️◆𝑹è𝒈𝒍𝒆𝒎𝒆𝒏𝒕-𝑹𝒑</strong>.
+        Merci de le lire avant de rejoindre l'aventure.
+      </p>
+    </article>
+  </section>
+
+  <section class="rule-section" id="stream">
+    <div class="section-number">04 · DIFFUSION</div>
+    <h2>Streameurs & non-streameurs</h2>
+
+    <article class="rule">
+      <h3>4.1 — Streameur</h3>
+      <p>
+        La diffusion de l'événement est autorisée si vous avez signalé
+        votre statut de streameur pendant la période de WL. Autrement,
+        vous n'en avez pas le droit. Il vous est demandé de respecter
+        l'immersion RP de tous les joueurs et d'éviter de partager à
+        voix haute (en vocal ou face caméra) des informations
+        confidentielles obtenues en jeu pour ne pas impacter les autres.
+        Vous restez responsable de la modération de votre propre chat
+        Twitch/YouTube afin qu'aucun propos nuisible au serveur ne s'y
+        propage.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>4.2 — Non-streameur</h3>
+      <p>
+        Il est strictement interdit d'utiliser des informations obtenues
+        en visionnant le live d'un créateur pour vous en servir en jeu
+        (metagaming et stream snipe). Vous ne devez pas modifier votre
+        comportement, poursuivre ou perturber un joueur sous prétexte
+        qu'il est en direct. Enfin, si vous apparaissez dans le stream
+        d'un membre, veillez à conserver une attitude irréprochable et
+        respectueuse du règlement global du serveur.
+      </p>
+    </article>
+  </section>
+
+  <section class="rule-section" id="moderation">
+    <div class="section-number">05 · ÉQUIPE</div>
+    <h2>L'équipe de modération</h2>
+
+    <article class="rule">
+      <h3>5.1 — Application des sanctions</h3>
+      <p>
+        L'équipe de modération est garante du respect des règles et de
+        la bonne ambiance sur le serveur. Les membres du staff appliquent
+        les sanctions de manière impartiale et proportionnée en fonction
+        de la gravité des faits. Leurs décisions doivent être respectées
+        en toutes circonstances pour assurer la sérénité du serveur et
+        du jeu.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>5.2 — Le contact par message privé (MP)</h3>
+      <p>
+        Sauf cas exceptionnel ou urgence liée à la sécurité, aucun membre
+        de l'équipe du staff ne vous contactera en message privé de
+        manière directe sans raison valable. Pour toute demande
+        d'assistance, signalement ou question, vous devez obligatoirement
+        passer par les salons dédiés ou par l'ouverture d'un ticket sur
+        le serveur.
+      </p>
+    </article>
+
+    <article class="rule">
+      <h3>5.3 — La posture en cas de conflit ou conversation hostile</h3>
+      <p>
+        En cas de tension, de désaccord ou de discussion hostile au sein
+        de la communauté, le staff intervient avec neutralité et
+        sang-froid pour désamorcer la situation. Les membres de l'équipe
+        ne prendront pas parti publiquement et ne participeront à aucun
+        débat houleux dans les salons communs. Toute contestation ou
+        échange complexe se fera à l'écart, dans un cadre calme et
+        structuré via un ticket de support.
+      </p>
+    </article>
+  </section>
+
+  <section class="discord-terms" id="discord-terms">
+    <div class="section-number">06 · PLATEFORME</div>
+    <h2>Conditions d'utilisation de Discord</h2>
+
+    <p>
+      L'ensemble des membres présents sur le serveur doit impérativement
+      respecter les Conditions d'utilisation et la Charte de la
+      communauté de Discord, ainsi que les lois en vigueur. Tout
+      comportement ou contenu enfreignant directement le cadre légal
+      ou les règles de la plateforme — comme l'utilisation de logiciels
+      malveillants, le partage de contenus piratés ou d'outils de triche,
+      la diffusion de liens de phishing ou la participation à des
+      activités frauduleuses — est formellement interdit. Toute
+      infraction à ce sujet entraînera une sanction immédiate pouvant
+      aller jusqu'au bannissement définitif sans préavis, accompagné
+      d'un signalement auprès des services de sécurité de Discord.
+    </p>
+
+    <a class="discord-link"
+       href="https://discord.com/terms"
+       target="_blank"
+       rel="noopener noreferrer">
+      Consulter les ToS de Discord ↗
+    </a>
+  </section>
+
 </main>
 
 <footer>
@@ -198,4 +516,3 @@ footer {
 
 </body>
 </html>
-
