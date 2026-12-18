@@ -34,6 +34,10 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    if (url.pathname === "/reglement-rp.html") {
+      return env.ASSETS.fetch(request);
+    }
+
     if (url.pathname === "/launcher.html") {
       return protectedPage(request, env, "player");
     }
