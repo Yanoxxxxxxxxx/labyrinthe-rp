@@ -345,6 +345,18 @@ footer {
   <div class="links">
     <a href="/">ACCUEIL</a>
     <a href="/reglement-rp.html">RÈGLEMENT RP</a>
+
+    <a href="/launcher.html" id="nav-player" style="display:none;">
+      ESPACE JOUEUR
+    </a>
+  
+    <a href="/staff.html" id="nav-staff" style="display:none;">
+      ESPACE STAFF
+    </a>
+
+    <a href="/gerant.html" id="nav-manager" style="display:none;">
+      ESPACE GÉRANT
+    </a>
   </div>
 </nav>
 
@@ -480,6 +492,17 @@ async function updateAuthStatus() {
     });
 
     const data = await response.json();
+
+    const access = data.access || {};
+
+document.getElementById("nav-player").style.display =
+  access.player ? "inline" : "none";
+
+document.getElementById("nav-staff").style.display =
+  access.staff ? "inline" : "none";
+
+document.getElementById("nav-manager").style.display =
+  access.manager ? "inline" : "none";
 
     if (data.connected) {
       login.style.display = "none";
