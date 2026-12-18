@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#101a12">
 <title>Gérant Only | Labyrinthe RP</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --bg: #101a12;
@@ -18,11 +20,15 @@
 
 * { box-sizing: border-box; }
 
-body {
+html, body {
+  min-height: 100%;
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Georgia, serif;
+  background: #101a12;
+  color: #e5e9df;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
 }
 
 nav {
@@ -59,9 +65,21 @@ header {
 }
 
 h1 {
-  color: var(--light);
-  font-size: 42px;
-  letter-spacing: 4px;
+  color: #c2d0b4;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(48px, 8vw, 90px);
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+h2 {
+  color: #c2d0b4;
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 main {
