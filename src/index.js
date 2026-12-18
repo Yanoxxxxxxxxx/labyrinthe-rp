@@ -54,6 +54,7 @@ export default {
   }
 };
 
+
 async function authStatus(request, env) {
   const cookies = parseCookies(request.headers.get("Cookie") || "");
   const signed = cookies[COOKIE_NAME];
@@ -68,12 +69,23 @@ async function authStatus(request, env) {
     return Response.json({ connected: false });
   }
 
+  const roles = session.roles || [];
+
+  const isManager = roles.includes(MANAGER_ROLE);
+  const isStaff = isManager || roles.includes(STAFF_ROLE);
+  const isPlayer = PLAYER_ROLES.some(role => roles.includes(role));
+
   return Response.json({
     connected: true,
     username: session.username,
     avatarUrl: session.avatar
       ? `https://cdn.discordapp.com/avatars/${session.userId}/${session.avatar}.png?size=128`
-      : null
+      : null,
+    access: {
+      player: isPlayer,
+      staff: isStaff,
+      manager: isManager
+    }
   });
 }
 
